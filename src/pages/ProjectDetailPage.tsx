@@ -2,8 +2,8 @@ import {ArrowLeft, ArrowRight, ExternalLink} from 'lucide-react';
 import {Link} from '../lib/router';
 import {getDetailedProjects, getProjectBySlug} from '../data/projects';
 import {STUDIO_CONFIG} from '../data/studio';
-import {ProjectArtwork} from '../components/ProjectArtwork';
 import {ProjectStatusLabel} from '../components/ProjectStatusLabel';
+import {ProjectIdentityMark} from '../components/ProjectIdentityMark';
 
 interface ProjectDetailPageProps {
   slug: string;
@@ -63,7 +63,7 @@ export function ProjectDetailPage({slug}: ProjectDetailPageProps) {
         color: theme.textPrimary,
       }}
     >
-      {/* Top Project Header */}
+      {/* Top Project Header (No AI Image) */}
       <section className="pt-32 pb-14 md:pb-20 border-b" style={{borderColor: theme.borderColor}}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <Link
@@ -75,44 +75,42 @@ export function ProjectDetailPage({slug}: ProjectDetailPageProps) {
             <span>All Projects</span>
           </Link>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-3">
-                  {project.category && (
-                    <span
-                      className="text-xs tracking-wide"
-                      style={{color: theme.accentColor}}
-                    >
-                      {project.category}
-                    </span>
-                  )}
-                  <ProjectStatusLabel
-                    status={project.status}
-                    accentColor={theme.accentColor}
-                    borderColor={theme.borderColor}
-                    backgroundColor={theme.surfaceSecondary}
-                  />
-                </div>
-
-                <h1
-                  className="font-display text-3xl sm:text-5xl leading-tight"
-                  style={{color: theme.textPrimary}}
-                >
-                  {project.name}
-                </h1>
-
-                {project.description && (
-                  <p
-                    className="text-base leading-relaxed"
-                    style={{color: theme.textMuted}}
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+            <div className="max-w-3xl space-y-5">
+              <div className="flex flex-wrap items-center gap-3">
+                {project.category && (
+                  <span
+                    className="text-xs tracking-wide"
+                    style={{color: theme.accentColor}}
                   >
-                    {project.description}
-                  </p>
+                    {project.category}
+                  </span>
                 )}
+                <ProjectStatusLabel
+                  status={project.status}
+                  accentColor={theme.accentColor}
+                  borderColor={theme.borderColor}
+                  backgroundColor={theme.surfaceSecondary}
+                />
               </div>
 
-              <div className="pt-4 flex flex-wrap items-center gap-4">
+              <h1
+                className="font-display text-3xl sm:text-5xl leading-tight"
+                style={{color: theme.textPrimary}}
+              >
+                {project.name}
+              </h1>
+
+              {project.description && (
+                <p
+                  className="text-base leading-relaxed"
+                  style={{color: theme.textMuted}}
+                >
+                  {project.description}
+                </p>
+              )}
+
+              <div className="pt-2 flex flex-wrap items-center gap-4">
                 {project.externalUrl ? (
                   <a
                     href={project.externalUrl}
@@ -142,18 +140,16 @@ export function ProjectDetailPage({slug}: ProjectDetailPageProps) {
             </div>
 
             <div
-              className="lg:col-span-6 aspect-[4/3] lg:aspect-auto lg:min-h-[360px] overflow-hidden border"
+              className="p-6 border self-start lg:self-end"
               style={{
-                borderColor: theme.borderColor,
                 backgroundColor: theme.surfaceSecondary,
+                borderColor: theme.borderColor,
               }}
             >
-              <ProjectArtwork
-                src={project.image || ''}
-                alt={project.imageAlt || project.name}
-                title={project.name}
-                theme={theme}
-                className="lg:h-full"
+              <ProjectIdentityMark
+                slug={project.slug}
+                accentColor={theme.accentColor}
+                borderColor={theme.borderColor}
               />
             </div>
           </div>

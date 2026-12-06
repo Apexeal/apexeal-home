@@ -1,8 +1,3 @@
-import hashrateImg from '../assets/images/project_hashrate_terminal_1796523096593.jpg';
-import antideckImg from '../assets/images/project_antideck_cards_1796523095843.jpg';
-import neoforgeImg from '../assets/images/project_neoforge_tactical_1796523096518.jpg';
-import kyreoImg from '../assets/images/project_kyreo_handheld_1796523096971.jpg';
-
 export type ProjectCategoryGroup = 'Video Game' | 'Software Application';
 
 export type ProjectClassification =
@@ -34,8 +29,6 @@ export interface ProjectItem {
   description?: string;
   designFocus?: string[];
   visualDirectionSummary?: string;
-  image?: string;
-  imageAlt?: string;
   /** Populate only when an official public URL exists */
   externalUrl?: string;
   externalLabel?: string;
@@ -74,9 +67,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     visualDirectionSummary:
       'Dark terminal interface with phosphor green highlights, emerald accents, financial telemetry aesthetics, and cyberpunk-inspired technology.',
-    image: hashrateImg,
-    imageAlt:
-      'Dark industrial workstation monitor displaying emerald-green market telemetry and cryptographic hash matrices',
     externalUrl: 'https://apexeal.github.io/kmlcrypto-/#top',
     externalLabel: 'Visit HASHRATE',
     featuredSpan: 'wide',
@@ -108,9 +98,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     visualDirectionSummary:
       'Dark interface direction paired with crisp cyan accents and clean geometric card-gaming structure.',
-    image: antideckImg,
-    imageAlt:
-      'Matte-black geometric trading cards fanned across dark slate illuminated by subtle cyan edge lighting',
     externalUrl:
       'https://script.google.com/a/kmlhs.org/macros/s/AKfycbyN4jObRdmYdBliDnWD_RrOykit35M12xYGGgbxNeEqFa86-Rc9SwWtV-egQFP0A4pc/exec',
     externalLabel: 'Open AntiDeck',
@@ -143,9 +130,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     visualDirectionSummary:
       'Industrial, tactical, structured, and technological aesthetic with dark gunmetal backgrounds and high-contrast details.',
-    image: neoforgeImg,
-    imageAlt:
-      'Dark steel workbench with high-contrast architectural terrain blueprints and tactical grid markings',
     externalUrl:
       'https://script.google.com/a/kmlhs.org/macros/s/AKfycbxGaLcXgwqzdn2KcvyRsijUYrBwO69TQw0i-ShSHESM0A5UB2rUNE23UiyVohzVNd94/exec',
     externalLabel: 'Open NEOFORGE',
@@ -180,9 +164,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     visualDirectionSummary:
       'Distinctive independent identity separated from the Apexeal corporate palette—warm limestone, frosted graphite, and tactile amber accents.',
-    image: kyreoImg,
-    imageAlt:
-      'Frosted-graphite portable handheld console with warm amber controls resting on a smooth limestone surface',
     externalUrl: 'https://apexeal.github.io/KMLwikEpedia/#how-emulators-work',
     externalLabel: 'Visit Kyreo',
     featuredSpan: 'standard',
