@@ -1,4 +1,5 @@
-import {RouterProvider, useRouter} from './lib/router';
+import React from 'react';
+import {RouterProvider, useRouter, Link} from './lib/router';
 import {Navbar} from './components/Navbar';
 import {Footer} from './components/Footer';
 import {HomePage} from './pages/HomePage';
@@ -8,7 +9,45 @@ import {AboutPage} from './pages/AboutPage';
 import {NewsPage} from './pages/NewsPage';
 import {ContactPage} from './pages/ContactPage';
 import {LegalPage} from './pages/LegalPage';
-import {Link} from './lib/router';
+
+class PageErrorBoundary extends React.Component<
+  {children: React.ReactNode},
+  {hasError: boolean}
+> {
+  constructor(props: {children: React.ReactNode}) {
+    super(props);
+    this.state = {hasError: false};
+  }
+
+  static getDerivedStateFromError() {
+    return {hasError: true};
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <section className="bg-[#EAF1F7] text-[#344B62] pt-36 pb-24 min-h-[70vh]">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <h1 className="font-display text-3xl text-[#243B5A]">
+              Unable to Load Page
+            </h1>
+            <p className="text-sm leading-relaxed">
+              An unexpected display error occurred. Reload the page or return to the homepage.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-5 py-2.5 text-sm bg-[#243B5A] text-[#EAF1F7] hover:bg-[#344B62] transition-colors"
+            >
+              Reload Page
+            </button>
+          </div>
+        </section>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function AppRoutes() {
   const {path, segments} = useRouter();
@@ -75,7 +114,9 @@ export default function App() {
         </a>
         <Navbar />
         <main id="main-content" className="flex-1">
-          <AppRoutes />
+          <PageErrorBoundary>
+            <AppRoutes />
+          </PageErrorBoundary>
         </main>
         <Footer />
       </div>

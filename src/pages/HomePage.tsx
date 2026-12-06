@@ -1,5 +1,4 @@
 import {ArrowRight} from 'lucide-react';
-import {motion} from 'motion/react';
 import {Link} from '../lib/router';
 import {STUDIO_CONFIG} from '../data/studio';
 import {PROJECTS} from '../data/projects';
@@ -30,12 +29,7 @@ export function HomePage() {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <motion.div
-            initial={{opacity: 0, y: 12}}
-            animate={{opacity: 1, y: 0}}
-            transition={{duration: 0.45, ease: [0.16, 1, 0.3, 1]}}
-            className="max-w-3xl space-y-6"
-          >
+          <div className="max-w-3xl space-y-6">
             <p className="text-xs sm:text-sm tracking-[0.18em] uppercase text-[#A8C8E5]">
               Independent Development Studio
             </p>
@@ -68,7 +62,7 @@ export function HomePage() {
                 Discover Apexeal
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
