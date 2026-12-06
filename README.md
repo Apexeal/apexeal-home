@@ -74,53 +74,25 @@ This project is configured for 100% static deployment on GitHub Pages—includin
 - `src/lib/router.tsx` uses hash routing (`#/projects`, `#/about`, `#/legal/privacy`, etc.) so page refreshes and direct links never return `404` on GitHub Pages.
 - `public/.nojekyll` ensures all built static files are served directly.
 
-### Option A: Automated GitHub Actions Deployment
+### Option A: Automated GitHub Actions Deployment (Recommended)
 
-Create `.github/workflows/deploy.yml` in your repository:
+A ready-to-use workflow is included at `.github/workflows/deploy.yml`.
 
-```yaml
-name: Deploy Apexeal Studios to GitHub Pages
+1. Push your repository to the `main` branch on GitHub.
+2. Open your repository **Settings → Pages**.
+3. Set **Source** to **GitHub Actions**.
 
-on:
-  push:
-    branches: [main]
+### Option B: Deploy From Branch (`/docs` Folder)
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+Every `npm run build` also writes a complete static build into the `/docs` directory.
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
+1. Open your repository **Settings → Pages**.
+2. Set **Source** to **Deploy from a branch**.
+3. Select branch `main` and folder **`/docs`** (do **not** select `/ (root)`, because the root `index.html` points to uncompiled `/src/main.tsx` and will return a 404 blank page on static hosts).
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
+### Option C: Manual Static Upload
 
-Then in your GitHub repository **Settings → Pages**, set **Source** to **GitHub Actions**.
-
-### Option B: Manual Static Upload
-
-Run `npm run build` and publish the contents of the generated `dist/` folder to your `gh-pages` branch or static host.
+Run `npm run build` and upload the contents of `dist/` (or `docs/`) to any static web host.
 
 ---
 
